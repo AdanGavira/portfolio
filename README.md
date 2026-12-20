@@ -6,7 +6,7 @@ Está hecha con HTML y CSS, sin nada que instalar.
 
 ## Cómo cambiar cosas
 
-- **Todo el contenido** está en `index.html`. Hay un comentario preparado para añadir el enlace de Credly.
+- **Todo el contenido** está en `index.html`.
 - **Los colores** están arriba del todo en `css/estilos.css`.
 - **Las imágenes** van en la carpeta `img/`.
 - **El CV:** guarda el PDF en la carpeta y quita el comentario del botón «Descargar CV» en `index.html`.
