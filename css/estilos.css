@@ -1,0 +1,108 @@
+:root {
+  --texto: #1d1d1f;
+  --suave: #5f6368;
+  --acento: #1f3a5f;
+  --acento-hover: #152a46;
+  --gris: #f5f5f4;
+  --borde: #e5e5e3;
+  --blanco: #ffffff;
+  --ancho: 1080px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--texto); background: var(--blanco); line-height: 1.65; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--acento); }
+a:hover { color: var(--acento-hover); }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+
+.contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
+.seccion { padding: 80px 0; scroll-margin-top: 60px; }
+.seccion--gris { background: var(--gris); }
+.seccion--oscura { background: var(--acento); color: var(--blanco); }
+.seccion h2 { font-size: 30px; font-weight: 700; margin-bottom: 28px; }
+
+/* Cabecera */
+.cabecera { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, 0.95); border-bottom: 1px solid var(--borde); }
+.cabecera .contenedor { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+.marca { font-weight: 700; text-decoration: none; color: var(--texto); }
+.cabecera nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.cabecera nav a { color: var(--suave); text-decoration: none; font-size: 15px; }
+.cabecera nav a:hover { color: var(--texto); }
+
+/* Portada */
+.portada { padding: 110px 0 90px; }
+.sitio { margin: 0 0 12px; color: var(--suave); font-size: 15px; }
+.portada h1 { font-size: clamp(42px, 7vw, 64px); font-weight: 700; letter-spacing: -1px; }
+.rol { font-size: clamp(19px, 2.4vw, 24px); color: var(--acento); font-weight: 600; margin: 10px 0 20px; }
+.intro { font-size: 18px; max-width: 640px; margin: 0 0 32px; color: var(--suave); }
+.seccion--oscura .intro { color: #d6dee8; }
+
+/* Botones */
+.botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.boton { display: inline-block; padding: 12px 20px; border-radius: 8px; border: 1px solid var(--borde); text-decoration: none; color: var(--texto); font-weight: 600; }
+.boton:hover { border-color: var(--texto); color: var(--texto); }
+.boton--principal { background: var(--acento); border-color: var(--acento); color: var(--blanco); }
+.boton--principal:hover { background: var(--acento-hover); color: var(--blanco); }
+.boton--claro { background: var(--blanco); border-color: var(--blanco); color: var(--acento); }
+.boton--claro:hover { color: var(--acento-hover); border-color: var(--blanco); }
+.boton--borde { border-color: rgba(255, 255, 255, 0.5); color: var(--blanco); }
+.boton--borde:hover { border-color: var(--blanco); color: var(--blanco); }
+
+/* Columnas y rejillas */
+.columnas { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; }
+#experiencia .columnas, #experiencia.seccion .columnas { grid-template-columns: 1fr 1fr; }
+.texto p { margin: 0 0 16px; font-size: 17px; }
+.rejilla { display: grid; gap: 24px; }
+.rejilla--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rejilla--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 800px) {
+  .columnas, #experiencia .columnas, .rejilla--2, .rejilla--3 { grid-template-columns: 1fr; gap: 32px; }
+  .cabecera nav { gap: 14px; }
+  .seccion { padding: 60px 0; }
+  .portada { padding: 70px 0 60px; }
+}
+@media (max-width: 480px) { .cabecera nav a:nth-child(3) { display: none; } }
+
+/* Certificaciones */
+.tarjeta { background: var(--blanco); border: 1px solid var(--borde); border-radius: 10px; padding: 22px; }
+.codigo { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; color: var(--acento); }
+.tarjeta h3 { font-size: 17px; font-weight: 600; }
+.dato { margin: 10px 0 0; color: var(--suave); font-size: 14px; }
+.nota { margin: 24px 0 0; color: var(--suave); }
+
+/* Proyectos */
+.proyecto h3 { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+.proyecto p { margin: 0 0 14px; color: var(--suave); }
+.proyecto--destacado { display: grid; grid-template-columns: 3fr 2fr; gap: 36px; align-items: center; margin-bottom: 56px; }
+.proyecto--destacado h3 { font-size: 26px; }
+.proyecto__imagen img, .proyecto__foto { border-radius: 10px; border: 1px solid var(--borde); }
+.proyecto__foto { margin-bottom: 18px; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; width: 100%; }
+.proyecto__icono { width: 52px; height: 52px; border-radius: 10px; background: var(--gris); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+.proyecto__icono svg { width: 26px; height: 26px; stroke: var(--acento); }
+.rejilla--2 .proyecto { border-top: 1px solid var(--borde); padding-top: 24px; }
+.enlaces { display: flex; gap: 18px; font-weight: 600; }
+@media (max-width: 800px) { .proyecto--destacado { grid-template-columns: 1fr; gap: 20px; } }
+
+.etiquetas { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.etiquetas li { font-size: 13px; padding: 4px 10px; border-radius: 6px; background: var(--gris); color: var(--texto); }
+.seccion--gris .etiquetas li { background: var(--blanco); }
+.subtitulo { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+
+/* Línea de tiempo */
+.linea { list-style: none; padding: 0 0 0 20px; margin: 0; border-left: 2px solid var(--borde); display: flex; flex-direction: column; gap: 26px; }
+.linea li { position: relative; }
+.linea li::before { content: ""; position: absolute; left: -27px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--acento); }
+.fecha { margin: 0 0 4px; font-size: 14px; color: var(--suave); }
+.linea h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+.linea p:last-child { margin: 0; color: var(--suave); }
+
+/* Pie */
+.pie { padding: 28px 0; color: var(--suave); font-size: 14px; border-top: 1px solid var(--borde); }
+
+/* Accesibilidad */
+.saltar { position: absolute; left: -9999px; }
+.saltar:focus { left: 12px; top: 12px; background: var(--blanco); padding: 10px 14px; z-index: 20; }
+:focus-visible { outline: 3px solid #7aa7d8; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
